@@ -59,19 +59,24 @@ render_header('Help & Support', 'help');
         </div>
     </div>
 
-    <!-- Module 3: Exam Planner -->
+    <!-- Module 3: Exams & Events -->
     <div class="card help-card">
         <button type="button" class="help-toggle-btn">
-            <i class="fa-solid fa-book-open" style="color: var(--danger);"></i> Exam Planner
+            <i class="fa-solid fa-book-open" style="color: var(--danger);"></i> Exams &amp; Events
             <i class="fa-solid fa-chevron-down help-chevron"></i>
         </button>
         <div class="help-content" style="display: none;">
-            <p>Plan your study schedule leading up to your exams with granular topic tracking.</p>
+            <p>Plan your study schedule leading up to your exams, and keep track of important events, with granular topic tracking.</p>
             <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted); line-height: 1.6;">
-                <li><strong>Live Countdown:</strong> Each exam card shows a live, second-by-second countdown. Exams within 3 days are highlighted in red.</li>
-                <li><strong>Topic Tracking:</strong> Break down your exam preparation by adding specific topics. Check them off as you study to see your progress bar fill up in real-time.</li>
-                <li><strong>Search:</strong> Filter your exams by subject or name using the search bar.</li>
-                <li><strong>Editing:</strong> Use the Edit button to change the exam date, time, subject, or name. All topics are preserved when you edit an exam.</li>
+                <li><strong>Exams vs Events:</strong> Choose <em>Exam</em> for academic tests (with a name and subject) or <em>Event</em> for anything else (just a title). The type is locked once created, so choose carefully.</li>
+                <li><strong>Confirmation:</strong> When creating an entry, a confirmation dialog reminds you that the type cannot be changed later.</li>
+                <li><strong>Live Countdown:</strong> Each card shows a live, second-by-second countdown. Entries within 3 days are highlighted in red.</li>
+                <li><strong>Topics On/Off:</strong> Use the Topics toggle to enable or hide the topic checklist for an entry. This is useful for events that don't need study breakdowns.</li>
+                <li><strong>Topic Tracking:</strong> Break down exam preparation by adding topics. Check them off as you study to see your progress bar fill up in real-time.</li>
+                <li><strong>Topic Editing &amp; Reordering:</strong> Edit a topic's text with the pencil button, or drag the grip handle (⋮⋮) to reorder topics within an exam. The new order is saved automatically.</li>
+                <li><strong>Filtering:</strong> Use the tabs to view All, Exams only, or Events only. Combine with the search bar to find entries by subject or name.</li>
+                <li><strong>Editing:</strong> Use Edit to change name, subject, date, time, or the Topics toggle. You can still edit other fields on an entry whose date has already passed, but you cannot change its date/time to a past value.</li>
+                <li><strong>Unsaved Changes:</strong> The Save button turns amber ("Save Changes *") when you modify a field, for both the entry edit modal and the topic edit modal.</li>
                 <li><strong>Cascading Delete:</strong> Deleting an exam also deletes all its associated topics (handled by the database).</li>
             </ul>
         </div>
