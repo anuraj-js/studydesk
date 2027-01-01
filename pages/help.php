@@ -153,6 +153,7 @@ render_header('Help & Support', 'help');
                 <li><strong>Mobile Responsiveness:</strong> On desktop, use the top navbar. On mobile, tap the hamburger icon to open the sidebar with all your navigation links and settings.</li>
                 <li><strong>Session Security:</strong> If your account is deactivated by an administrator, your session is immediately revoked and you are redirected to the login page.</li>
                 <li><strong>Data Privacy:</strong> All your tasks, exams, and notes are tied to your specific user account. You cannot see or access data from other users.</li>
+                <li><strong>Scroll-Up Button:</strong> When you scroll down a long page, a floating back-to-top button appears in the bottom-right corner for quick navigation back to the top.</li>
                 <li><strong>Browser Support:</strong> StudyDesk works best on modern browsers like Chrome, Firefox, Safari, and Edge.</li>
             </ul>
         </div>

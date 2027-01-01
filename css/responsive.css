@@ -57,23 +57,36 @@
 
   /* ── Admin Table Mobile Optimization ── */
   .hide-mobile {
-      display: none !important;
+    display: none !important;
   }
 
   /* Make the table cells tighter */
   table th, table td {
-      padding: 0.5rem 0.25rem !important;
-      font-size: 0.8rem;
+    padding: 0.5rem 0.25rem !important;
+    font-size: 0.8rem;
   }
 
   /* Make action buttons stack vertically or smaller */
   .btn-sm {
-      padding: 0.25rem 0.5rem;
-      font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
   }
 
   .event-dots { gap: 3px; }
   .event-dot  { width: 5px; height: 5px; }
+
+  .scrollup {
+    height: 40px;
+    width: 40px;
+    font-size: 1rem;
+    right: 0.75rem;
+    bottom: 1rem;
+    opacity: 0;
+  }
+
+  .scrollup.active {
+    opacity: 0.9;
+  }
 }
 
 /* ── Task page stacking on narrow screens ── */

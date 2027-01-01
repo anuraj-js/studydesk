@@ -133,6 +133,10 @@ function render_footer(string|array $pageScripts = []): void {
 ?>
     </div>
 
+    <button id="scrollUpBtn" class="scrollup" type="button" title="Back to top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <script>window.APP_ROOT = '../';</script>
 
     <script src="../js/utils.js"></script>

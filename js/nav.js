@@ -57,4 +57,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (logoutBtnDesktop) logoutBtnDesktop.addEventListener('click', handleLogout);
     if (logoutBtnMobile) logoutBtnMobile.addEventListener('click', handleLogout);
+
+    // ── Scroll-up button ──
+    const scrollUpBtn = document.getElementById('scrollUpBtn');
+    if (scrollUpBtn) {
+        const toggleScrollUp = () => {
+            scrollUpBtn.classList.toggle('active', window.scrollY > 300);
+        };
+
+        window.addEventListener('scroll', toggleScrollUp, { passive: true });
+        toggleScrollUp();
+
+        scrollUpBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 });

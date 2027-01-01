@@ -31,6 +31,7 @@
 | 📝 **Notes** | Auto-saving markdown-style editor with pin-to-top, word count, and seamless master-detail layout |
 | 👤 **Profile** | Update personal details and securely change your password |
 | ❓ **Help Center** | Built-in guides and troubleshooting |
+| ✨ **Scroll-Up Button** | Floating back-to-top button on long pages |
 
 ### 🛡️ Admin Panel
 
