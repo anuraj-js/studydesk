@@ -27,7 +27,7 @@ render_admin_header('View User', 'users');
 
 <!-- Exams -->
 <div class="card">
-    <h2 class="section-title"><i class="fa-solid fa-book-open" style="color: var(--danger);"></i> Exams</h2>
+    <h2 class="section-title"><i class="fa-solid fa-book-open" style="color: var(--danger);"></i> Exams &amp; Events</h2>
     <div id="userExams">
         <div class="skeleton" style="height: 50px; margin-bottom: 0.5rem;"></div>
     </div>

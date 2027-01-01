@@ -37,7 +37,7 @@
 
 | Feature | Description |
 |---|---|
-| 📊 **Global Stats** | View platform-wide usage data (total users, tasks, exams, sessions) |
+| 📊 **Global Stats** | View platform-wide usage data (total users, tasks, exams & events, sessions) |
 | 👥 **User Management** | Search, view read-only user data, deactivate accounts (instant kick-out), and permanently delete users |
 | 🔑 **Admin Management** | Create or delete admins (with safeguards against deleting yourself or the last admin) |
 | 📋 **Audit Logs** | Every destructive admin action is logged with a timestamp and target ID |

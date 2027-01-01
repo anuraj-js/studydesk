@@ -52,16 +52,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const examsEl = document.getElementById('userExams');
         if (data.exams.length === 0) {
-            examsEl.innerHTML = '<div class="empty-state">No exams created.</div>';
+            examsEl.innerHTML = '<div class="empty-state">No exams or events created.</div>';
         } else {
-            examsEl.innerHTML = data.exams.map(e => `
-                <div class="exam-item" style="margin-bottom: 0.5rem;">
-                    <div>
-                        <div class="exam-subject">${esc(e.subject)}</div>
-                        <div class="exam-date">${esc(e.name)} &middot; ${new Date(e.date + 'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric', year: 'numeric'})}</div>
+            examsEl.innerHTML = data.exams.map(e => {
+                const isEvent = e.type === 'event';
+                const icon = isEvent ? 'fa-flag' : 'fa-graduation-cap';
+                const second = isEvent ? 'Event' : esc(e.name || '');
+                return `
+                    <div class="exam-item" style="margin-bottom: 0.5rem;">
+                        <div>
+                            <div class="exam-subject"><i class="fa-solid ${icon} type-icon"></i>${esc(e.subject)}</div>
+                            <div class="exam-date">${second} &middot; ${new Date(e.date + 'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric', year: 'numeric'})}</div>
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         const notesEl = document.getElementById('userNotes');

@@ -23,7 +23,7 @@ try {
     $stmt->execute([$userId]);
     $tasks = $stmt->fetchAll();
 
-    $stmt = $pdo->prepare("SELECT id, name, subject, exam_date as date, exam_time as time FROM exams WHERE user_id = ? ORDER BY exam_date ASC");
+    $stmt = $pdo->prepare("SELECT id, name, subject, exam_date as date, exam_time as time, type FROM exams WHERE user_id = ? ORDER BY exam_date ASC");
     $stmt->execute([$userId]);
     $exams = $stmt->fetchAll();
 

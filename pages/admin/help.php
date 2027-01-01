@@ -21,7 +21,7 @@ render_admin_header('Help & Support', 'help');
         <div class="help-content" style="display: none;">
             <p>The dashboard gives you a high-level overview of the platform's usage.</p>
             <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted); line-height: 1.6;">
-                <li><strong>Global Stats:</strong> View the total number of users, tasks, exams, and focus sessions created across the entire platform.</li>
+                <li><strong>Global Stats:</strong> View the total number of users, tasks, exams &amp; events, and focus sessions created across the entire platform.</li>
                 <li><strong>Recent Signups:</strong> See the 5 most recent users who joined the app.</li>
                 <li><strong>Recent Actions:</strong> See a log of the most recent actions taken by admins (e.g., deactivating a user, deleting an admin).</li>
             </ul>
@@ -38,7 +38,7 @@ render_admin_header('Help & Support', 'help');
             <p>Monitor and moderate all registered users.</p>
             <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted); line-height: 1.6;">
                 <li><strong>Search:</strong> Use the search bar to find users by name or email.</li>
-                <li><strong>View Details:</strong> Click on a user to view their profile, tasks, exams, and notes (read-only).</li>
+                <li><strong>View Details:</strong> Click on a user to view their profile, tasks, exams &amp; events, and notes (read-only).</li>
                 <li><strong>Deactivate/Activate:</strong> Toggle a user's status. Deactivated users are immediately logged out of their active sessions and cannot log back in.</li>
                 <li><strong>Delete:</strong> Permanently removes the user and all their data from the system.</li>
             </ul>

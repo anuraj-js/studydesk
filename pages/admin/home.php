@@ -21,7 +21,7 @@ render_admin_header('Admin Dashboard', 'home');
     </div>
     <div class="stat-card">
         <div class="stat-value skeleton" id="statTotalExams" style="width: 50%; height: 28px; margin: 0 auto 0.5rem;"></div>
-        <div class="stat-label">Total Exams</div>
+        <div class="stat-label">Exams &amp; Events</div>
     </div>
     <div class="stat-card">
         <div class="stat-value skeleton" id="statTotalSessions" style="width: 50%; height: 28px; margin: 0 auto 0.5rem;"></div>
