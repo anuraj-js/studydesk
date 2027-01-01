@@ -110,11 +110,14 @@ render_header('Help & Support', 'help');
         <div class="help-content" style="display: none;">
             <p>Write down lecture notes, ideas, or summaries in a seamless Master-Detail interface.</p>
             <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted); line-height: 1.6;">
+                <li><strong>Pin Important Notes:</strong> Click the thumbtack icon on any note to pin it to the top of the list. Pinned notes always appear first, followed by the most recently updated ones.</li>
+                <li><strong>Word Count:</strong> A live word count is shown in the editor footer next to the save status, updating as you type.</li>
                 <li><strong>Auto-Save:</strong> Notes save automatically 600ms after you stop typing. You'll see a "Saved at..." status at the bottom, with a sequence counter preventing out-of-order saves.</li>
                 <li><strong>Paste-to-Title:</strong> Paste a block of text, and the app will automatically extract the first line to use as the title.</li>
                 <li><strong>Manual Save:</strong> Press <code>Ctrl+S</code> (or <code>Cmd+S</code>) to force an immediate save.</li>
-                <li><strong>Search:</strong> Find notes by title or body content in the sidebar. Matches are highlighted.</li>
-                <li><strong>Mobile View:</strong> On small screens, the sidebar and editor switch to a full-screen view, with a back button to return to the list.</li>
+                <li><strong>Search:</strong> Find notes by title or body content in the sidebar. Matches are highlighted, and the preview snippet jumps to show where the match is in the body.</li>
+                <li><strong>Mobile View:</strong> On small screens, the sidebar and editor switch to a full-screen view, with a back button (or your phone's back button) to return to the list.</li>
+                <li><strong>Empty Note Cleanup:</strong> If you create a new note and leave without typing anything, it is automatically removed.</li>
                 <li><strong>Safe Deletion:</strong> Delete notes via a custom confirmation dialog to prevent accidental data loss.</li>
             </ul>
         </div>

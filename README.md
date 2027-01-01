@@ -28,7 +28,7 @@
 | ✅ **Task Manager** | Create, update, delete, toggle, and drag-to-reorder tasks. Filter by active, completed, or overdue |
 | 📅 **Exams & Events** | Schedule exams and events with countdown timers, type filter, and topic checklists (edit + drag-to-reorder) |
 | ⏱️ **Pomodoro Timer** | Focus timer with custom settings, audio alarms, and automatic session tracking |
-| 📝 **Notes** | Auto-saving markdown-style editor with a seamless master-detail layout |
+| 📝 **Notes** | Auto-saving markdown-style editor with pin-to-top, word count, and seamless master-detail layout |
 | 👤 **Profile** | Update personal details and securely change your password |
 | ❓ **Help Center** | Built-in guides and troubleshooting |
 
