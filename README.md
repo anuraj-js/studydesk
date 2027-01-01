@@ -25,7 +25,7 @@
 | Feature | Description |
 |---|---|
 | 🏠 **Home Dashboard** | Real-time stats, interactive calendar, upcoming exams, and pending tasks |
-| ✅ **Task Manager** | Create, update, delete, and toggle tasks. Filter by active, completed, or overdue |
+| ✅ **Task Manager** | Create, update, delete, toggle, and drag-to-reorder tasks. Filter by active, completed, or overdue |
 | 📅 **Exam Planner** | Schedule exams with countdown timers and track study progress with topic checklists |
 | ⏱️ **Pomodoro Timer** | Focus timer with custom settings, audio alarms, and automatic session tracking |
 | 📝 **Notes** | Auto-saving markdown-style editor with a seamless master-detail layout |

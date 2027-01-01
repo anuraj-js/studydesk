@@ -40,7 +40,8 @@ render_header('Help & Support', 'help');
         <div class="help-content" style="display: none;">
             <p>Manage your assignments, readings, and daily to-dos with a powerful filtering system.</p>
             <ul style="margin-left: 1.5rem; margin-top: 0.5rem; color: var(--text-muted); line-height: 1.6;">
-                <li><strong>Adding Tasks:</strong> Click "Add Task" to enter a title, choose a priority (High, Medium, Low), and optionally set a due date.</li>
+                <li><strong>Adding Tasks:</strong> Click "Add Task" to enter a title, choose a priority (High, Medium, Low), and optionally set a due date. Past dates cannot be selected.</li>
+                <li><strong>Reordering:</strong> Drag the grip handle (⋮⋮) on the left of any task to reorder your list. The new order is saved automatically and persists across sessions. Reordering works within the currently visible filter/search view.</li>
                 <li><strong>Filtering:</strong> Use the tabs to quickly find what you need:
                     <ul style="margin-left: 1.5rem; margin-top: 0.3rem;">
                         <li><strong>All:</strong> Shows every task.</li>
@@ -50,6 +51,8 @@ render_header('Help & Support', 'help');
                     </ul>
                 </li>
                 <li><strong>Search:</strong> Use the search bar to find tasks by title. Matching text is instantly highlighted.</li>
+                <li><strong>Editing:</strong> You can edit a task's title, priority, and due date. Changing the due date to a past date is not allowed, but you can still edit other fields on an already-overdue task.</li>
+                <li><strong>Unsaved Changes:</strong> When you modify a field in the Edit modal, the Save button turns amber ("Save Changes *") to remind you to save.</li>
                 <li><strong>Quick Actions:</strong> Check the box to mark a task complete, or use the Edit/Delete buttons to manage your list.</li>
                 <li><strong>Form Auto-Close:</strong> When you add a task, the form closes automatically to save screen space.</li>
             </ul>

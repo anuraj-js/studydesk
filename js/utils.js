@@ -94,4 +94,21 @@ function initUnsavedChangesTracker(inputIds, btnId, textSpanId) {
 
     // Expose a way to reset the button when saved successfully
     window.resetProfileSaveBtn = resetBtn;
+    return resetBtn;
+}
+
+/**
+ * Sets the `min` attribute of every date input (that doesn't already have one)
+ * to today's local date (YYYY-MM-DD). Safe to call on any page.
+ */
+function initDateInputsMinToday() {
+    const today = new Date();
+    const y = today.getFullYear();
+    const m = String(today.getMonth() + 1).padStart(2, '0');
+    const d = String(today.getDate()).padStart(2, '0');
+    const todayStr = `${y}-${m}-${d}`;
+
+    document.querySelectorAll('input[type="date"]').forEach(input => {
+        if (!input.min) input.min = todayStr;
+    });
 }
