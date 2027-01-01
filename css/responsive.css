@@ -71,6 +71,9 @@
       padding: 0.25rem 0.5rem;
       font-size: 0.75rem;
   }
+
+  .event-dots { gap: 3px; }
+  .event-dot  { width: 5px; height: 5px; }
 }
 
 /* ── Task page stacking on narrow screens ── */
@@ -121,4 +124,5 @@
   .date-str { font-size: 0.75rem; }
   .grid-2 { grid-template-columns: 1fr; gap: 0; }
   .settings-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .event-dot  { width: 4px; height: 4px; }
 }

@@ -10,6 +10,10 @@ function toYMD(date) {
   return `${y}-${m}-${d}`;
 }
 
+function getEventType(e) {
+  return e.type === 'event' ? 'event' : 'exam';
+}
+
 function renderCalendar() {
   const grid = document.getElementById('calendarGrid');
   const monthYear = document.getElementById('calMonthYear');
@@ -41,14 +45,25 @@ function renderCalendar() {
     const todayClass = isToday ? 'today' : '';
 
     const dayTasks = calendarEvents.tasks.filter(t => t.date === thisDateStr);
-    const dayExams = calendarEvents.exams.filter(e => e.date === thisDateStr);
-    const hasEvents = dayTasks.length > 0 || dayExams.length > 0;
-    const eventClass = hasEvents ? 'has-event' : '';
+    const dayEntries = calendarEvents.exams.filter(e => e.date === thisDateStr);
+
+    const dots = [];
+    if (dayTasks.length > 0)
+      dots.push('dot-task');
+    if (dayEntries.some(e => getEventType(e) === 'exam'))
+      dots.push('dot-exam');
+    if (dayEntries.some(e => getEventType(e) === 'event'))
+      dots.push('dot-event');
+
+    const eventClass = dots.length ? 'has-event' : '';
+    const dotsHtml = dots.length
+      ? `<span class="event-dots">${dots.map(c => `<span class="event-dot ${c}"></span>`).join('')}</span>`
+      : '';
 
     html += `
       <div class="cal-day ${todayClass} ${eventClass}" data-date="${thisDateStr}">
-        <span class="bs-date">${d}</span>
-        ${hasEvents ? '<span class="event-dot"></span>' : ''}
+        <span class="cal-date">${d}</span>
+        ${dotsHtml}
       </div>
     `;
   }
@@ -90,34 +105,49 @@ function openDayModal(dateStr) {
   modalTitle.textContent = formatted;
 
   const tasks = calendarEvents.tasks.filter(t => t.date === dateStr);
-  const exams = calendarEvents.exams.filter(e => e.date === dateStr);
+  const dayEntries = calendarEvents.exams.filter(e => e.date === dateStr);
+  const exams = dayEntries.filter(e => getEventType(e) === 'exam');
+  const events = dayEntries.filter(e => getEventType(e) === 'event');
 
   let html = '';
 
-  if (!tasks.length && !exams.length) {
-    html = '<div class="empty-state">No events for this day.</div>';
+  if (!tasks.length && !exams.length && !events.length) {
+    html = '<div class="empty-state">Nothing scheduled for this day.</div>';
   } else {
     if (exams.length) {
-      html += `<h4 class="event-section-title" style="color:var(--accent); margin-bottom:0.5rem;">Exams</h4>`;
+      html += `<h4 class="event-section-title" style="color:var(--dot-exam); margin-bottom:0.5rem;">Exams</h4>`;
       html += exams.map(e => `
         <div class="event-item">
-          <i class="fa-solid fa-book-open" style="color:var(--accent);"></i>
+          <i class="fa-solid fa-graduation-cap" style="color:var(--dot-exam);"></i>
           <div>
             <div style="font-weight:600;">${esc(e.subject)}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">${esc(e.name)}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">${esc(e.name || '')}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (events.length) {
+      const gap = html ? ' margin-top:1rem;' : '';
+      html += `<h4 class="event-section-title" style="color:var(--dot-event); margin-bottom:0.5rem;${gap}">Events</h4>`;
+      html += events.map(e => `
+        <div class="event-item">
+          <i class="fa-solid fa-flag" style="color:var(--dot-event);"></i>
+          <div>
+            <div style="font-weight:600;">${esc(e.subject)}</div>
           </div>
         </div>
       `).join('');
     }
 
     if (tasks.length) {
-      html += `<h4 class="event-section-title" style="color:var(--warning); margin-bottom:0.5rem; margin-top:1rem;">Tasks</h4>`;
+      html += `<h4 class="event-section-title" style="color:var(--dot-task); margin-bottom:0.5rem; margin-top:1rem;">Tasks</h4>`;
       html += tasks.map(t => `
         <div class="event-item ${t.completed ? 'completed' : ''}">
-          <i class="fa-solid fa-list-check" style="color:var(--warning);"></i>
+          <i class="fa-solid fa-list-check" style="color:var(--dot-task);"></i>
           <div>
             <div style="font-weight:600;">${esc(t.title)}</div>
-            <div style="font-size:0.75rem; color:var(--text-muted);">Priority: ${t.priority}</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Priority: ${esc(t.priority)}</div>
           </div>
         </div>
       `).join('');
@@ -133,26 +163,38 @@ function closeDayModal() {
   if (modal) modal.style.display = 'none';
 }
 
-// This function is called by home.js once the data is loaded from the API
 window.initCalendar = function(eventsData) {
-    calendarEvents = eventsData;
-    
-    const prevBtn = document.getElementById('prevMonth');
-    const nextBtn = document.getElementById('nextMonth');
-    const todayBtn = document.getElementById('todayBtn');
-    const modalClose = document.getElementById('dayModalClose');
+  calendarEvents = eventsData || { tasks: [], exams: [] };
 
-    if (prevBtn) prevBtn.addEventListener('click', prevMonth);
-    if (nextBtn) nextBtn.addEventListener('click', nextMonth);
-    if (todayBtn) todayBtn.addEventListener('click', goToToday);
-    if (modalClose) modalClose.addEventListener('click', closeDayModal);
+  const prevBtn = document.getElementById('prevMonth');
+  const nextBtn = document.getElementById('nextMonth');
+  const todayBtn = document.getElementById('todayBtn');
+  const modalClose = document.getElementById('dayModalClose');
 
-    const modalOverlay = document.getElementById('dayModal');
-    if (modalOverlay) {
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeDayModal();
-        });
-    }
+  if (prevBtn && !prevBtn.dataset.bound) {
+    prevBtn.addEventListener('click', prevMonth);
+    prevBtn.dataset.bound = '1';
+  }
+  if (nextBtn && !nextBtn.dataset.bound) {
+    nextBtn.addEventListener('click', nextMonth);
+    nextBtn.dataset.bound = '1';
+  }
+  if (todayBtn && !todayBtn.dataset.bound) {
+    todayBtn.addEventListener('click', goToToday);
+    todayBtn.dataset.bound = '1';
+  }
+  if (modalClose && !modalClose.dataset.bound) {
+    modalClose.addEventListener('click', closeDayModal);
+    modalClose.dataset.bound = '1';
+  }
 
-    renderCalendar();
+  const modalOverlay = document.getElementById('dayModal');
+  if (modalOverlay && !modalOverlay.dataset.bound) {
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeDayModal();
+    });
+    modalOverlay.dataset.bound = '1';
+  }
+
+  renderCalendar();
 };

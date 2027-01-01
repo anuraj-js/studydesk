@@ -32,7 +32,7 @@ function updateGreeting() {
     const h = new Date().getHours();
     const userName = document.querySelector('.sidebar-name')?.textContent || 'Student';
     const firstName = userName.split(' ')[0];
-    
+
     document.getElementById('greeting').textContent = `${getGreeting(h)}, ${firstName}!`;
     document.getElementById('studyMessage').textContent = getStudyMessage(h);
 }
@@ -86,16 +86,24 @@ function renderTasks(tasks) {
         return;
     }
 
-    el.innerHTML = tasks.map(t => `
-        <div class="task-item">
-            <input type="checkbox" class="task-checkbox" data-id="${t.id}" />
-            <div class="task-content">
-                <div class="task-title">${esc(t.title)}</div>
-                ${t.due_date ? `<div class="task-due"><i class="fa-regular fa-calendar"></i> ${t.due_date}</div>` : ''}
+    el.innerHTML = tasks.map(t => {
+        const safeId = esc(t.id);
+        const safeDueDate = esc(t.due_date || '');
+        const safePriority = ['low', 'medium', 'high'].includes(t.priority)
+            ? t.priority
+            : 'medium';
+
+        return `
+            <div class="task-item">
+                <input type="checkbox" class="task-checkbox" data-id="${safeId}" />
+                <div class="task-content">
+                    <div class="task-title">${esc(t.title)}</div>
+                    ${t.due_date ? `<div class="task-due"><i class="fa-regular fa-calendar"></i> ${safeDueDate}</div>` : ''}
+                </div>
+                <span class="badge badge-${safePriority}">${esc(safePriority)}</span>
             </div>
-            <span class="badge badge-${t.priority}">${t.priority}</span>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 
     el.querySelectorAll('.task-checkbox').forEach(cb => {
         cb.addEventListener('change', async () => {
@@ -107,7 +115,7 @@ function renderTasks(tasks) {
                 });
                 if (res.success) {
                     showToast('Task completed!', 'success');
-                    loadDashboardData(); // Refresh stats and list
+                    loadDashboardData();
                 } else {
                     showToast(res.message, 'error');
                     cb.checked = false;
@@ -123,21 +131,27 @@ function renderTasks(tasks) {
 function renderExams(exams) {
     const el = document.getElementById('upcomingExams');
     if (!exams.length) {
-        el.innerHTML = '<div class="empty-state">No upcoming exams</div>';
+        el.innerHTML = '<div class="empty-state">No upcoming exams or events</div>';
         return;
     }
 
     const today = new Date(); today.setHours(0,0,0,0);
 
     el.innerHTML = exams.map(e => {
+        const isEvent = e.type === 'event';
+        const icon = isEvent ? 'fa-flag' : 'fa-graduation-cap';
+        const second = isEvent ? 'Event' : esc(e.name || '');
+
         const diff = Math.round((new Date(e.date + 'T00:00:00') - today) / 864e5);
-        const urgent = diff <= 3;
-        const label = diff === 0 ? 'Today!' : diff + ' days';
+        const msLeft = new Date(e.date + 'T' + (e.time || '23:59')) - new Date();
+        const urgent = msLeft < 3 * 864e5;
+        const label = diff === 0 ? 'Today!' : diff === 1 ? '1 day' : diff + ' days';
+
         return `
             <div class="exam-item">
                 <div>
-                    <div class="exam-subject">${esc(e.subject)}</div>
-                    <div class="exam-date">${esc(e.name)} &middot; ${new Date(e.date + 'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
+                    <div class="exam-subject"><i class="fa-solid ${icon} type-icon"></i>${esc(e.subject)}</div>
+                    <div class="exam-date">${second} &middot; ${new Date(e.date + 'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
                 </div>
                 <div class="exam-countdown ${urgent ? 'urgent' : ''}">${label}</div>
             </div>
@@ -148,7 +162,7 @@ function renderExams(exams) {
 async function loadDashboardData() {
     try {
         const response = await apiFetch('../api/home.php');
-        
+
         if (!response.success) {
             showToast(response.message, 'error');
             return;
