@@ -54,7 +54,7 @@ function render_header(string $pageTitle, string $activePage): void {
             <div class="nav-links">
                 <a href="home.php" <?php echo $active('home'); ?>><i class="fa-solid fa-house"></i> Home</a>
                 <a href="tasks.php" <?php echo $active('tasks'); ?>><i class="fa-solid fa-list-check"></i> Task Manager</a>
-                <a href="exams.php" <?php echo $active('exams'); ?>><i class="fa-solid fa-book-open"></i> Exam Planner</a>
+                <a href="exams.php" <?php echo $active('exams'); ?>><i class="fa-solid fa-book-open"></i> Exams &amp; Events</a>
                 <a href="pomodoro.php" <?php echo $active('pomodoro'); ?>><i class="fa-solid fa-clock"></i> Pomodoro</a>
                 <a href="notes.php" <?php echo $active('notes'); ?>><i class="fa-solid fa-note-sticky"></i> Notes</a>
                 <a href="profile.php" <?php echo $active('profile'); ?>><i class="fa-solid fa-user"></i> Profile</a>
@@ -93,7 +93,7 @@ function render_header(string $pageTitle, string $activePage): void {
                 <i class="fa-solid fa-list-check"></i> Task Manager
             </a>
             <a href="exams.php" class="sidebar-link <?php echo $active('exams') ? 'active' : ''; ?>">
-                <i class="fa-solid fa-book-open"></i> Exam Planner
+                <i class="fa-solid fa-book-open"></i> Exams &amp; Events
             </a>
             <a href="pomodoro.php" class="sidebar-link <?php echo $active('pomodoro') ? 'active' : ''; ?>">
                 <i class="fa-solid fa-clock"></i> Pomodoro
