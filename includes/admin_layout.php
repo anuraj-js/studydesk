@@ -2,12 +2,7 @@
 require_once __DIR__ . '/auth_guard.php';
 require_once __DIR__ . '/csrf.php';
 require_once __DIR__ . '/../config/db.php';
-
-function log_admin_action(int $adminId, string $action, ?int $targetId = null, ?string $targetType = null): void {
-    global $pdo;
-    $stmt = $pdo->prepare("INSERT INTO admin_audit_logs (admin_id, action, target_id, target_type) VALUES (?, ?, ?, ?)");
-    $stmt->execute([$adminId, $action, $targetId, $targetType]);
-}
+require_once __DIR__ . '/validate.php';
 
 function render_admin_header(string $pageTitle, string $activePage): void {
     require_admin_page();

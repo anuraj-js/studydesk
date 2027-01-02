@@ -123,3 +123,14 @@ function validate_future_datetime(?string $date, ?string $time, string $fieldNam
         json_response(null, "The {$fieldName} cannot be in the past.", false, 400);
     }
 }
+
+/**
+ * Records a destructive admin action in the audit log.
+ * Kept here (not in admin_layout.php) so API endpoints can log
+ * actions without pulling in the HTML layout.
+ */
+function log_admin_action(int $adminId, string $action, ?int $targetId = null, ?string $targetType = null): void {
+    global $pdo;
+    $stmt = $pdo->prepare("INSERT INTO admin_audit_logs (admin_id, action, target_id, target_type) VALUES (?, ?, ?, ?)");
+    $stmt->execute([$adminId, $action, $targetId, $targetType]);
+}

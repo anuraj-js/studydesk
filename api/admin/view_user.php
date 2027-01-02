@@ -19,17 +19,35 @@ try {
         json_response(null, 'User not found.', false, 404);
     }
 
-    $stmt = $pdo->prepare("SELECT id, title, priority, due_date, completed FROM tasks WHERE user_id = ? ORDER BY created_at DESC");
+    $stmt = $pdo->prepare("
+        SELECT id, title, priority, due_date, completed
+        FROM tasks
+        WHERE user_id = ?
+        ORDER BY sort_order ASC, created_at DESC, id DESC
+    ");
     $stmt->execute([$userId]);
     $tasks = $stmt->fetchAll();
+    foreach ($tasks as &$task) {
+        $task['completed'] = (bool)$task['completed'];
+    }
+    unset($task);
 
     $stmt = $pdo->prepare("SELECT id, name, subject, exam_date as date, exam_time as time, type FROM exams WHERE user_id = ? ORDER BY exam_date ASC");
     $stmt->execute([$userId]);
     $exams = $stmt->fetchAll();
 
-    $stmt = $pdo->prepare("SELECT id, title, updated_at FROM notes WHERE user_id = ? ORDER BY updated_at DESC");
+    $stmt = $pdo->prepare("
+        SELECT id, title, updated_at, pinned
+        FROM notes
+        WHERE user_id = ?
+        ORDER BY pinned DESC, updated_at DESC, id DESC
+    ");
     $stmt->execute([$userId]);
     $notes = $stmt->fetchAll();
+    foreach ($notes as &$note) {
+        $note['pinned'] = (bool)$note['pinned'];
+    }
+    unset($note);
 
     $data = [
         'user' => $user,

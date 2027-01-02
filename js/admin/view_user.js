@@ -77,10 +77,13 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const date = new Date(n.updated_at.replace(' ', 'T') + 'Z').toLocaleDateString('en-US', { 
                     month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Kathmandu'
                 });
+                const pinIcon = n.pinned
+                    ? '<i class="fa-solid fa-thumbtack" style="color: var(--accent); margin-right: 0.35rem;" title="Pinned"></i>'
+                    : '';
                 return `
                     <div class="task-item" style="margin-bottom: 0.5rem;">
                         <div class="task-content">
-                            <div class="task-title">${esc(n.title || 'Untitled Note')}</div>
+                            <div class="task-title">${pinIcon}${esc(n.title || 'Untitled Note')}</div>
                             <div class="task-due"><i class="fa-regular fa-clock"></i> Updated ${date}</div>
                         </div>
                     </div>

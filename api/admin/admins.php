@@ -3,7 +3,6 @@ require_once __DIR__ . '/../../includes/response.php';
 require_once __DIR__ . '/../../includes/auth_guard.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 require_once __DIR__ . '/../../includes/validate.php';
-require_once __DIR__ . '/../../includes/admin_layout.php';
 require_once __DIR__ . '/../../config/db.php';
 
 require_admin_api();
