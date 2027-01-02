@@ -92,10 +92,12 @@ CREATE TABLE tasks (
     priority ENUM('high', 'medium', 'low') DEFAULT 'medium',
     due_date DATE DEFAULT NULL,
     completed TINYINT(1) DEFAULT 0,
+    sort_order INT UNSIGNED NOT NULL DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
     KEY idx_tasks_user_id (user_id),
+    KEY idx_tasks_user_sort (user_id, sort_order),
 
     CONSTRAINT fk_tasks_user
         FOREIGN KEY (user_id)
@@ -111,14 +113,17 @@ CREATE TABLE tasks (
 CREATE TABLE exams (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id INT UNSIGNED NOT NULL,
+    type ENUM('exam', 'event') NOT NULL DEFAULT 'exam',
     name VARCHAR(255) NOT NULL,
     subject VARCHAR(255) NOT NULL,
     exam_date DATE NOT NULL,
     exam_time TIME NOT NULL,
+    topics_enabled TINYINT(1) NOT NULL DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
     KEY idx_exams_user_id (user_id),
+    KEY idx_exams_user_type (user_id, type),
 
     CONSTRAINT fk_exams_user
         FOREIGN KEY (user_id)
@@ -136,10 +141,12 @@ CREATE TABLE topics (
     exam_id INT UNSIGNED NOT NULL,
     text VARCHAR(500) NOT NULL,
     completed TINYINT(1) DEFAULT 0,
+    sort_order INT UNSIGNED NOT NULL DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
     KEY idx_topics_exam_id (exam_id),
+    KEY idx_topics_exam_sort (exam_id, sort_order),
 
     CONSTRAINT fk_topics_exam
         FOREIGN KEY (exam_id)
@@ -157,12 +164,14 @@ CREATE TABLE notes (
     user_id INT UNSIGNED NOT NULL,
     title VARCHAR(255) DEFAULT 'Untitled Note',
     body MEDIUMTEXT DEFAULT NULL,
+    pinned TINYINT(1) NOT NULL DEFAULT 0,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
     PRIMARY KEY (id),
     KEY idx_notes_user_id (user_id),
+    KEY idx_notes_user_pinned_updated (user_id, pinned, updated_at),
 
     CONSTRAINT fk_notes_user
         FOREIGN KEY (user_id)
